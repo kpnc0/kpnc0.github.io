@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="page-shell footer-inner">
+    <span class="footer-brand">{{ site.title }}</span>
+    <span class="footer-sep">&middot;</span>
+    <span class="footer-desc">{{ site.description }}</span>
+    {% if site.github_username %}
+      <span class="footer-sep">&middot;</span>
+      <a href="https://github.com/{{ site.github_username }}">github.com/{{ site.github_username }}</a>
+    {% endif %}
+  </div>
+</footer>

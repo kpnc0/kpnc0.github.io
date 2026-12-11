@@ -1,0 +1,54 @@
+---
+layout: default
+---
+<div class="layout-grid">
+  <div class="main-column">
+    <article class="post">
+      <header class="post-header">
+        <p class="post-meta">
+          <a class="back-link" href="{{ "/" | prepend: site.baseurl }}">&larr; All posts</a>
+          <span class="meta-sep">&middot;</span>
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+          {% if page.source_asset %}
+            <span class="meta-sep">&middot;</span>
+            <a href="{{ page.source_asset | prepend: site.baseurl }}">raw .md</a>
+          {% endif %}
+        </p>
+        <h1 class="post-title">{{ page.title }}</h1>
+      </header>
+
+      <div class="post-content toc-source">
+        {{ content }}
+      </div>
+    </article>
+
+    {% if page.comments != false %}
+    <section class="comments-section" aria-label="Comments">
+      <h2 id="comments">Comments</h2>
+      <div class="comments-widget">
+        <script src="https://utteranc.es/client.js"
+                repo="kpnc0/kpnc0.github.io"
+                issue-term="pathname"
+                label="comment"
+                theme="github-light"
+                crossorigin="anonymous"
+                async>
+        </script>
+        <noscript>
+          Enable JavaScript to view comments, or leave a comment on
+          <a href="https://github.com/kpnc0/kpnc0.github.io/issues">GitHub Issues</a>.
+        </noscript>
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  <aside class="toc-rail" aria-label="Table of contents">
+    <nav class="toc-box" id="toc-box">
+      <p class="toc-heading">Contents</p>
+      <ul class="toc-list" id="toc-list"></ul>
+    </nav>
+  </aside>
+</div>
+
+{% include toc_script.html %}

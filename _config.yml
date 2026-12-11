@@ -1,0 +1,25 @@
+# Site settings
+title: kpnc0 blog
+email: ""
+description: "Notes on learning, systems, and building things."
+baseurl: ""
+url: "https://kpnc0.github.io"
+github_username: kpnc0
+
+# Build settings
+markdown: kramdown
+permalink: pretty
+
+highlighter: rouge
+kramdown:
+  input: GFM
+  auto_ids: true
+  syntax_highlighter: rouge
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      comments: true

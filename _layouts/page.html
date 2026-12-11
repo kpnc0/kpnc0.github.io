@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<div class="layout-grid">
+  <div class="main-column">
+    <article class="post">
+      <header class="post-header">
+        <h1 class="post-title">{{ page.title }}</h1>
+      </header>
+
+      <div class="post-content toc-source">
+        {{ content }}
+      </div>
+    </article>
+  </div>
+
+  <aside class="toc-rail" aria-label="Table of contents">
+    <nav class="toc-box" id="toc-box">
+      <p class="toc-heading">Contents</p>
+      <ul class="toc-list" id="toc-list"></ul>
+    </nav>
+  </aside>
+</div>
+
+{% include toc_script.html %}

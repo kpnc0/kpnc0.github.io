@@ -1,0 +1,40 @@
+<script>
+(function () {
+  var list = document.getElementById("toc-list");
+  var box = document.getElementById("toc-box");
+  if (!list || !box) return;
+
+  var headings = document.querySelectorAll(".main-column .toc-source h2, .main-column .toc-source h3, .main-column .comments-section h2");
+  if (!headings.length) {
+    box.style.display = "none";
+    return;
+  }
+
+  var used = {};
+  headings.forEach(function (h) {
+    if (!h.id) {
+      var slug = h.textContent
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9\s-]/g, "")
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-") || "section";
+      var candidate = slug;
+      var i = 2;
+      while (used[candidate] || document.getElementById(candidate)) {
+        candidate = slug + "-" + i++;
+      }
+      h.id = candidate;
+    }
+    used[h.id] = true;
+
+    var li = document.createElement("li");
+    li.className = "toc-item toc-" + h.tagName.toLowerCase();
+    var a = document.createElement("a");
+    a.href = "#" + h.id;
+    a.textContent = h.textContent.trim();
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+})();
+</script>

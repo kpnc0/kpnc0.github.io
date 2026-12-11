@@ -1,0 +1,47 @@
+---
+layout: default
+---
+<div class="layout-grid">
+  <div class="main-column toc-source">
+    <section class="hero">
+      <span class="hero-tag">kpnc0</span>
+      <h1 class="hero-title">{{ site.title }}</h1>
+      <p class="hero-subtitle">{{ site.description }}</p>
+    </section>
+
+    <section class="posts-section">
+      <h2 id="posts">Posts</h2>
+      <ul class="post-list">
+        {% for post in site.posts %}
+        <li class="post-card">
+          <span class="post-card-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+          <a class="post-card-title" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
+          {% if post.excerpt %}
+          <p class="post-card-excerpt">{{ post.excerpt | strip_html | truncatewords: 32 }}</p>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="about-snippet">
+      <h2 id="about">About</h2>
+      <p>
+        Writing in plain Markdown. Built for calm reading with a light natural-paper palette.
+        <a href="{{ "/about/" | prepend: site.baseurl }}">More about kpnc0</a>
+        {% if site.github_username %}
+          or visit <a href="https://github.com/{{ site.github_username }}">GitHub</a>.
+        {% endif %}
+      </p>
+    </section>
+  </div>
+
+  <aside class="toc-rail" aria-label="Table of contents">
+    <nav class="toc-box" id="toc-box">
+      <p class="toc-heading">Contents</p>
+      <ul class="toc-list" id="toc-list"></ul>
+    </nav>
+  </aside>
+</div>
+
+{% include toc_script.html %}
